@@ -1,0 +1,39 @@
+{
+  "schema_valide": true,
+  "calculs": {
+    "ancrage": {
+      "B": true,
+      "A": true
+    },
+    "titulaires_distincts": true,
+    "lien_entre_titulaires": "AUCUN",
+    "ecriture_duale": false,
+    "etat_rapprochement": {
+      "A_vers_B": [],
+      "B_vers_A": []
+    },
+    "concordante": true,
+    "instance_commune": null,
+    "quatre_couples": [
+      {
+        "remise_fusionnee": true,
+        "hors_domaine": [],
+        "couples_manquants": [],
+        "B": "b1",
+        "A": null
+      }
+    ]
+  },
+  "effets": [
+    {
+      "regle": "C-03",
+      "code": "E1",
+      "marqueur": "[REMISE DE DETTE FUSIONNÉE]"
+    }
+  ],
+  "issue": "refuse",
+  "theoremes": [
+    "PR29.la_remise_fusionnee_reste_refusee"
+  ],
+  "note": "Étape 3, décision n° 104 : `D− ↔ d` sans livre du créancier portant `{e, C−}` est la remise de dette fusionnée (NT-ARCH §8.5.5, `m`), refusée. La ligne miroir déclarée (a9) n'existe pas : écriture duale fausse."
+}

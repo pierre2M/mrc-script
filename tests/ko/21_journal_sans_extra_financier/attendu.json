@@ -1,0 +1,39 @@
+{
+  "schema_valide": true,
+  "calculs": {
+    "ancrage": {
+      "A": true,
+      "B": true
+    },
+    "titulaires_distincts": true,
+    "lien_entre_titulaires": "AUCUN",
+    "ecriture_duale": true,
+    "etat_rapprochement": {
+      "A_vers_B": [],
+      "B_vers_A": []
+    },
+    "concordante": true,
+    "instance_designee": true,
+    "instance_commune": true,
+    "formation_arbitrage": true,
+    "meme_ecrivant": false,
+    "journal_etendu": {
+      "A": false,
+      "B": null
+    },
+    "traductions_non_declarees": []
+  },
+  "effets": [
+    {
+      "regle": "C-16",
+      "code": "E1",
+      "marqueur": "[JOURNAL ÉTENDU NON ADMISSIBLE]"
+    }
+  ],
+  "issue": "refuse",
+  "theoremes": [
+    "PR63.sans_referentiel_extra_financier_pas_de_journal",
+    "PR63.le_referentiel_extra_financier_temoin_discriminant"
+  ],
+  "note": "E-3a (i) : l'organisation qui crée son registre de communalité déclare un régime financier ET un référentiel extra-financier ; sans le second, le journal étendu n'est pas admissible (PR-63). Refus."
+}

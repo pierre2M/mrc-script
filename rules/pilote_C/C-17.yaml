@@ -1,0 +1,131 @@
+# SPDX-License-Identifier: CC-BY-NC-SA-4.0
+# Pilote C — fiche de règle (schéma v0.3, décision X20 du porteur du 9/12/2026, fichier d'état n° 131 ; au noyau, PR-64, décision du porteur sur X21, n° 132). Source : NT-ARCH v5.7 et ProfReg (empreinte et arbre : corpus/_MANIFESTE_v5.7.md).
+id: C-17
+titre: Points de donnée d'un référentiel de durabilité
+status: theorem
+nature: A
+perimetre: noyau
+application: Tout dossier v0.3 dont l'écriture duale est ancrée (C-01, C-02 satisfaites) et dont un registre déclare des
+  points de donnée, ou une ligne un statut dans un référentiel de durabilité.
+enonce: 'Un référentiel de durabilité (ESRS, VS, VSME, IFRS S1-S2) ne se traduit pas ligne à ligne : sa traduction est un
+  point de donnée qui agrège des lignes (décisions F-3, F-4 ; NT-ARCH §8.4ter). Un point est bien formé pour son registre
+  si et seulement si il relève d''un référentiel choisi par le titulaire (E-2), un point de déclaration n''agrège aucune
+  ligne (F-4), il n''agrège que des lignes de ce registre (CONV-14 ; F-2 α), aucune n''est un total repris d''un dépôt
+  ESEF (F-1), son périmètre est celui du registre (F-2) et chaque ligne agrégée porte une mesure dans son valorimètre
+  (F-7). Une ligne est TRADUITE dans un référentiel si et seulement si un point de ce référentiel, qu''elle nomme,
+  l''agrège (E-2a). Un point de flux ou de solde agrège au moins une ligne (§7.2) : ce n''est pas une condition de bonne
+  formation.'
+predicat:
+- ProfRegPR64.bienForme
+- ProfRegPR64.statutCoherent
+- ProfRegPR64.adosse
+encodage: 'Par registre : `RegistreP ⟨_, périmètre, référentiels choisis, lignes ⟨id, total repris, unités des mesures⟩⟩` ;
+  par point : `Point ⟨id, référentiel, sorte, périmètre, valorimètre, lignes⟩` (codes : règle des deux portes, PR-31).
+  `referentielChoisi` faux → `[RÉFÉRENTIEL NON CHOISI]` ; `declarationVide` faux → `[POINT DE DÉCLARATION QUI AGRÈGE]` ;
+  `dansLeRegistre` faux → `[AGRÉGATION HORS DU REGISTRE]` ; `sansTotalRepris` faux → `[TOTAL REPRIS DANS UN AGRÉGAT]` ;
+  `perimetreCoherent` faux → `[PÉRIMÈTRE DU POINT CONTREDIT]` ; `mesuresDansValorimetre` faux → `[MESURE ABSENTE DU
+  VALORIMÈTRE]` ; `statutCoherent` faux pour une traduction de durabilité → `[STATUT CONTREDIT PAR LES POINTS]` : refus
+  (E1). `adosse` faux → `[POINT NON ADOSSÉ]` (E4). Calcul `points_de_donnee` (bien formé, adossé). La valeur publiée
+  n''est pas recalculée.'
+lean_ref:
+- module: PR64_PointsDeDonnee
+  nom: total_repris_temoin_discriminant
+  nature: A
+  noyau: true
+- module: PR64_PointsDeDonnee
+  nom: point_temoin_bien_forme
+  nature: A
+  noyau: true
+- module: PR64_PointsDeDonnee
+  nom: sans_la_garde_du_total_le_double_compte_passerait
+  nature: A
+  noyau: true
+- module: PR64_PointsDeDonnee
+  nom: statut_de_traduction_temoin_discriminant
+  nature: A
+  noyau: true
+- module: PR64_PointsDeDonnee
+  nom: l_adossement_n_est_pas_une_condition_de_bonne_formation
+  nature: A
+  noyau: true
+- module: PR64_PointsDeDonnee
+  nom: referentiel_non_choisi_refuse
+  nature: L
+  noyau: true
+- module: PR64_PointsDeDonnee
+  nom: declaration_qui_agrege_refusee
+  nature: L
+  noyau: true
+- module: PR64_PointsDeDonnee
+  nom: aucune_agregation_hors_du_registre
+  nature: L
+  noyau: true
+- module: PR64_PointsDeDonnee
+  nom: un_total_repris_n_est_pas_agrege
+  nature: L
+  noyau: true
+- module: PR64_PointsDeDonnee
+  nom: perimetre_contredit_refuse
+  nature: L
+  noyau: true
+- module: PR64_PointsDeDonnee
+  nom: mesure_absente_refusee
+  nature: L
+  noyau: true
+- module: PR64_PointsDeDonnee
+  nom: traduite_sans_point_contredite
+  nature: L
+  noyau: true
+- module: PR64_PointsDeDonnee
+  nom: sans_traduction_mais_agregee_contredite
+  nature: L
+  noyau: true
+nt_arch_ref:
+  fichier: MRC_v5.7_NT-ARCH_Architecture_Couches0-3.md
+  sha256: b635836a5d166f3f0f6787429487516ce9967930da0a675bff44e36214a13df3
+  section: '§8.4 (mode agrégatif), §8.4ter (référentiels de durabilité), §8.5.0 (journal étendu)'
+autres_refs:
+- 'Annexe méthodologique §A.15.11 : E1 (refus), E4 (branche 5)'
+- 'ProfReg PR-64 (décision du porteur du 09/12/2026 sur X21, fichier d''état n° 132) ; noyau démontré §10.3quinquies'
+- 'Ontologie mrc-pced v0.4.2 : PointDeDonneeShape, GardeRegimeShape, StatutCoherentShape (Violation), PointNonAdosseShape
+  (Warning) ; comparer_pilote_C X20, X21 (levés)'
+defect_effect:
+  code: E1
+  branche: 1
+  marqueur: '[TOTAL REPRIS DANS UN AGRÉGAT]'
+  effet: refus
+  effets_autres:
+  - code: E1
+    marqueur: '[RÉFÉRENTIEL NON CHOISI]'
+  - code: E1
+    marqueur: '[POINT DE DÉCLARATION QUI AGRÈGE]'
+  - code: E1
+    marqueur: '[AGRÉGATION HORS DU REGISTRE]'
+  - code: E1
+    marqueur: '[PÉRIMÈTRE DU POINT CONTREDIT]'
+  - code: E1
+    marqueur: '[MESURE ABSENTE DU VALORIMÈTRE]'
+  - code: E1
+    marqueur: '[STATUT CONTREDIT PAR LES POINTS]'
+  - code: E4
+    marqueur: '[POINT NON ADOSSÉ]'
+defect_note: 'Classement par le critère de l''Annexe §A.15.11 : un point qui n''est pas bien formé au sens de PR-64 ne
+  traduit pas (branche 1 : la traduction agrégative n''a pas lieu) — refus, comme l''ontologie mrc-pced ; le point non
+  adossé existe et est apprécié, un terme manque (branche 5) — mauvaise formation marquée, comme l''ontologie (Warning).
+  Au noyau depuis PR-64 (décision du porteur du 09/12/2026 sur X21) : G6 ne s''applique plus.'
+refutation: La règle tombe si l'on documente qu'un point de donnée publié reste exact sans être adossé aux lignes du registre
+  qui le portent, ou qu'un total agrégé avec ses feuilles ne fausse pas la valeur publiée.
+owner: P. M., porteur du registre pilote
+horizon: institutionnel, révisable (NT-ARCH §8.4ter)
+critere_verification: 'Point ESRS Set 1 qui agrège la ligne d''un journal étendu, dans son valorimètre : conforme (ok/12).
+  Total repris agrégé : refus [TOTAL REPRIS DANS UN AGRÉGAT] (ko/27). Point qui n''agrège pas la ligne qu''il traduit :
+  refus [STATUT CONTREDIT PAR LES POINTS] et [POINT NON ADOSSÉ] (ko/28). Point des ESRS révisés dans un registre qui ne
+  les choisit pas : refus [RÉFÉRENTIEL NON CHOISI] (ko/29).'
+affichage: 'Théorème (PR-64) : le point est rapproché des lignes du registre ; sa valeur publiée n''est pas recalculée.'
+temoins:
+  ok:
+  - ok/12_journal_etendu
+  ko:
+  - ko/27_total_repris_dans_un_point
+  - ko/28_statut_contredit_par_les_points
+  - ko/29_referentiel_non_choisi

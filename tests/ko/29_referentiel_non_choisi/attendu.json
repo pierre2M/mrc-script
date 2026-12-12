@@ -1,0 +1,55 @@
+{
+  "schema_valide": true,
+  "calculs": {
+    "ancrage": {
+      "A": true,
+      "B": true
+    },
+    "titulaires_distincts": true,
+    "lien_entre_titulaires": "AUCUN",
+    "ecriture_duale": true,
+    "etat_rapprochement": {
+      "A_vers_B": [],
+      "B_vers_A": []
+    },
+    "concordante": true,
+    "instance_designee": true,
+    "instance_commune": true,
+    "formation_arbitrage": true,
+    "meme_ecrivant": false,
+    "journal_etendu": {
+      "A": true,
+      "B": null
+    },
+    "traductions_non_declarees": [],
+    "points_de_donnee": [
+      {
+        "registre": "A",
+        "point": "p-ESRS_SET1",
+        "bien_forme": true,
+        "adosse": true
+      },
+      {
+        "registre": "A",
+        "point": "p-ESRS_REVISES",
+        "bien_forme": false,
+        "adosse": true
+      }
+    ]
+  },
+  "effets": [
+    {
+      "regle": "C-17",
+      "code": "E1",
+      "marqueur": "[RÉFÉRENTIEL NON CHOISI]"
+    }
+  ],
+  "issue": "refuse",
+  "theoremes": [
+    "PR63.une_organisation_ecrit_son_journal_sans_concernes",
+    "PR63.raccord_journal_etendu",
+    "PR35.pret_bancaire_est_une_ecriture_duale",
+    "PR64.referentiel_non_choisi_refuse"
+  ],
+  "note": "X20, E-2 : un point de donnée des ESRS révisés agrège la ligne, alors que le journal étendu ne choisit que l'ESRS Set 1 : une traduction n'a lieu que dans un régime choisi par le titulaire. Refus (C-17 au noyau, PR-64 `referentiel_non_choisi_refuse`), comme l'ontologie (GardeRegimeShape)."
+}

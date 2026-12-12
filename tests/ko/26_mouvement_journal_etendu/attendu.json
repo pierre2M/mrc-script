@@ -1,0 +1,40 @@
+{
+  "schema_valide": true,
+  "calculs": {
+    "ancrage": {
+      "A": true,
+      "B": true
+    },
+    "titulaires_distincts": true,
+    "lien_entre_titulaires": "AUCUN",
+    "ecriture_duale": true,
+    "etat_rapprochement": {
+      "A_vers_B": [],
+      "B_vers_A": []
+    },
+    "concordante": true,
+    "instance_designee": true,
+    "instance_commune": true,
+    "formation_arbitrage": true,
+    "meme_ecrivant": false,
+    "journal_etendu": {
+      "A": true,
+      "B": null
+    },
+    "traductions_non_declarees": []
+  },
+  "effets": [
+    {
+      "regle": "C-15",
+      "code": "E4",
+      "marqueur": "[MOUVEMENT NON DÉCLARÉ]"
+    }
+  ],
+  "issue": "mal_forme",
+  "theoremes": [
+    "PR63.une_organisation_ecrit_son_journal_sans_concernes",
+    "PR63.raccord_journal_etendu",
+    "PR35.pret_bancaire_est_une_ecriture_duale"
+  ],
+  "note": "X2 : la ligne du journal étendu est TRADUITE en IFRS sans mouvement M ; v0.3, toute traduction TRADUITE dans un régime financier porte son mouvement (§8.4), quel que soit le registre. Mal formée, marquée (E4)."
+}

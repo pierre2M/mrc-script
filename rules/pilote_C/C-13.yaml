@@ -1,0 +1,103 @@
+# SPDX-License-Identifier: CC-BY-NC-SA-4.0
+# Pilote C — fiche de règle (phase 1.2). Source : NT-ARCH v5.7 et ProfReg (empreinte et arbre : corpus/_MANIFESTE_v5.7.md).
+id: C-13
+titre: 'Écriture à quatre couples : chaque couple dans la table, avec son lieu'
+status: theorem
+nature: A
+perimetre: hors_noyau
+application: Toute ligne qui porte `typage_interne` et `miroir` (étape 3 du programme mrc-pced), après C-01 et C-02.
+enonce: 'Une écriture duale `A (a₁ ; a₂) / B (b₁ ; b₂)` est bien formée si ses quatre couples appartiennent à la table non
+  orientée au 08/12 avec le lieu qu''ils exigent : `a₁ ↔ a₂` et `b₁ ↔ b₂` dans un livre, `a₁ ↔ b₁` et `a₂ ↔ b₂` entre deux
+  livres. Un couple absent dont le miroir est déclaré est une lacune de table (Couche 2) : l''écriture est mise en attente
+  et remontée au porteur, non refusée (NT-ARCH §8.5.2, conséquence 2 ; PR-29 `statutPaire0812`). Une ligne sans miroir apparié
+  ne contrôle que son couple interne.'
+predicat:
+- module: PR62_EcritureDualeQuatreCouples
+  nom: bienFormee4
+  role: definition_executee
+- module: PR62_EcritureDualeQuatreCouples
+  nom: couplesManquants
+  role: definition_executee
+- module: PR62_EcritureDualeQuatreCouples
+  nom: admisAvecLieu
+  role: definition_executee
+- module: PR29_TableArites
+  nom: branches0812
+  role: definition_executee
+encodage: 'Les lignes à couple interne sont appariées par `miroir` (réciprocité exigée si les deux lignes la déclarent) ;
+  `couplesManquants branches0812 ⟨a₁, a₂, b₁, b₂⟩` est calculé, les couples hors domaine (C-03) mis à part. Une ligne sans
+  miroir apparié : `admisAvecLieu branches0812 x y .unLivre` sur son couple interne, et l''écriture duale est fausse (écart,
+  non défaut). Les lignes à couple interne ne passent pas par le codage `TypageIA` de PR-35.'
+lean_ref:
+- module: PR62_EcritureDualeQuatreCouples
+  nom: bienFormee4_ssi_aucun_manquant
+  role: theoreme
+  nature: G
+  noyau: false
+  axiomes_lean: []
+- module: PR62_EcritureDualeQuatreCouples
+  nom: le_troc_est_admis
+  role: theoreme
+  nature: A
+  noyau: false
+  axiomes_lean: []
+- module: PR62_EcritureDualeQuatreCouples
+  nom: achat_a_credit_admis_depuis_n104
+  role: theoreme
+  nature: A
+  noyau: false
+  axiomes_lean: []
+- module: PR62_EcritureDualeQuatreCouples
+  nom: reglement_par_prestation_admis_depuis_n104
+  role: theoreme
+  nature: A
+  noyau: false
+  axiomes_lean: []
+- module: PR62_EcritureDualeQuatreCouples
+  nom: un_miroir_P_E_est_refuse
+  role: theoreme
+  nature: A
+  noyau: false
+  axiomes_lean: []
+- module: PR62_EcritureDualeQuatreCouples
+  nom: sans_le_lieu_les_engagements_reciproques_passeraient
+  role: theoreme
+  nature: A
+  noyau: false
+  axiomes_lean: []
+- module: PR29_TableArites
+  nom: absent_n_implique_pas_violation_0812
+  role: theoreme
+  nature: A
+  noyau: false
+  axiomes_lean: []
+nt_arch_ref:
+  fichier: MRC_v5.7_NT-ARCH_Architecture_Couches0-3.md
+  sha256: b635836a5d166f3f0f6787429487516ce9967930da0a675bff44e36214a13df3
+  section: §8.5.2 (« La table a vocation à être exhaustive », conséquences 2 et 3 ; colonne « Lieu de l'écriture » ; encadré
+    de la décision n° 104)
+autres_refs:
+- Bilan mrc-pced du 08/12/2026, §3 point 3 (écriture duale en quatre couples) et §7 étape 3
+- 'Annexe méthodologique §A.15.11 : E2, mise en attente'
+defect_effect:
+  code: E2
+  branche: 2
+  marqueur: '[COUPLE ABSENT DE LA TABLE]'
+  effet: 'en attente — lacune de table remontée au porteur : verser une ligne ou déclarer le cas hors domaine'
+defect_note: 'Classement E2 : lecture de NT-ARCH §8.5.2 (lacune = mise en attente, Couche 2) `[INFÉRENCE DÉCLARÉE — à confirmer
+  par le porteur]`.'
+refutation_note: 'La règle tombe si un couple absent de la table, dans une écriture à quatre couples dont les deux lignes
+  sont déclarées, doit être refusé comme violation de R1 : le miroir existerait sans que l''écriture soit typable, et la lacune
+  serait une violation.'
+owner: P. M., porteur du registre pilote
+horizon: institutionnel, révisable (NT-ARCH §8.5.2)
+critere_verification: Troc, achat à crédit et règlement par prestation conformes (ok/08 à ok/10) ; miroirs `P ↔ E` en attente
+  avec les deux couples manquants nommés (ko/19).
+affichage: Théorème PR-62 (hors noyau) ; la garde `bienFormee4_ssi_aucun_manquant` n'est jamais l'appui seul.
+temoins:
+  ok:
+  - ok/08_troc
+  - ok/09_achat_credit_prestation
+  - ok/10_reglement_par_prestation
+  ko:
+  - ko/19_miroir_P_E

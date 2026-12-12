@@ -1,0 +1,62 @@
+{
+  "schema_valide": true,
+  "calculs": {
+    "ancrage": {
+      "B": true,
+      "A": true
+    },
+    "titulaires_distincts": true,
+    "lien_entre_titulaires": "AUCUN",
+    "ecriture_duale": true,
+    "etat_rapprochement": {
+      "A_vers_B": [],
+      "B_vers_A": []
+    },
+    "concordante": true,
+    "instance_commune": null,
+    "quatre_couples": [
+      {
+        "remise_fusionnee": false,
+        "hors_domaine": [
+          [
+            "C+",
+            "D+",
+            "unLivre"
+          ],
+          [
+            "D+",
+            "C+",
+            "unLivre"
+          ]
+        ],
+        "couples_manquants": [
+          [
+            "C+",
+            "D+",
+            "unLivre"
+          ],
+          [
+            "D+",
+            "C+",
+            "unLivre"
+          ]
+        ],
+        "B": "b1",
+        "A": "a1"
+      }
+    ]
+  },
+  "effets": [
+    {
+      "regle": "C-03",
+      "code": "E1",
+      "marqueur": "[HORS DOMAINE — COMPTABILITÉ TENUE]"
+    }
+  ],
+  "issue": "refuse",
+  "theoremes": [
+    "PR62.engagements_reciproques_refuses_dans_un_livre",
+    "PR29.engagements_reciproques_hors_domaine_dans_un_livre"
+  ],
+  "note": "Étape 3, décision n° 104 : un échange promis et non exécuté, inscrit comme créance et dette brutes dans le livre d'une comptabilité tenue, est hors domaine (IAS 37 §1(a), §3 ; Cadre conceptuel §4.56-4.58 ; PCG art. 322-9, 836-1, 1231-80). Les miroirs entre deux livres sont admis ; l'écriture duale existe, son typage est refusé."
+}

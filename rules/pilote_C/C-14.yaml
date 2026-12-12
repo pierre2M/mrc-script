@@ -1,0 +1,46 @@
+# SPDX-License-Identifier: CC-BY-NC-SA-4.0
+# Pilote C — fiche de règle (schéma v0.2, décision E-7.2 du 9/12/2026). Source : NT-ARCH v5.7 et ProfReg (empreinte et arbre : corpus/_MANIFESTE_v5.7.md).
+id: C-14
+titre: Écrivants des deux registres
+status: procedure
+perimetre: hors_noyau
+application: Tout dossier v0.2 dont l'écriture duale est ancrée (C-01, C-02 satisfaites).
+enonce: 'Chaque registre déclare son écrivant, l''agent qui l''écrit (décision D-2/V-a). Deux registres de titulaires
+  distincts écrits par le même agent restent une écriture duale ; le contrôle croisé de deux écrivants indépendants
+  manque (décision D-3 : marqueur, sévérité Info). Pour un registre de milieu ou de collectif, l''écrivant du registre
+  est celui que désigne la déclaration des concernés : s''ils diffèrent, la déclaration est contredite.'
+predicat: []
+encodage: '`registres.X.ecrivant` (équivalences d''identifiants appliquées, C-12). Écrivants égaux : `[MÊME ÉCRIVANT DES DEUX
+  CÔTÉS]` (E5). `registres.B.ecrivant` ≠ `registre_du_milieu.declaration.ecrivant` : `[ÉCRIVANT CONTREDIT]` (E3).
+  Règle du pilote, sans prédicat ProfReg ; ontologie mrc-pced v0.4 `MemeEcrivantShape` (Info).'
+lean_ref: []
+nt_arch_ref:
+  fichier: MRC_v5.7_NT-ARCH_Architecture_Couches0-3.md
+  sha256: b635836a5d166f3f0f6787429487516ce9967930da0a675bff44e36214a13df3
+  section: '§8.5.0 (vocabulaire des rôles : titulaire, écrivant ; décisions D-2, D-3)'
+autres_refs:
+- 'Annexe méthodologique §A.15.11 : E5 (marqueur), E3 (mauvaise formation)'
+- 'Ontologie mrc-pced v0.4 : MemeEcrivantShape ; comparer_pilote_C X17 (levé par cette règle)'
+defect_effect:
+  code: E5
+  branche: 5
+  marqueur: '[MÊME ÉCRIVANT DES DEUX CÔTÉS]'
+  effet: bien formée, marquée
+  effets_autres:
+  - code: E3
+    marqueur: '[ÉCRIVANT CONTREDIT]'
+    note: déclaration de l'écrivant incohérente entre le registre et la déclaration des concernés
+defect_note: Classement par le critère de l'Annexe §A.15.11 (décision du porteur, 09/12/2026) — E5 (D-3) ; E3 pour
+  l'écrivant contredit (branche 4, qui écrit).
+refutation: La règle tombe si l'on documente que le même écrivant des deux côtés ne change rien à la détection des écarts
+  (contrôle croisé sans effet observable).
+owner: P. M., porteur du registre pilote
+horizon: institutionnel, révisable (NT-ARCH §8.5.0)
+critere_verification: 'L''entreprise écrit aussi le registre de la rivière : marqueur [MÊME ÉCRIVANT DES DEUX CÔTÉS]
+  (ok/11).'
+affichage: 'Procédure du pilote : l''écrivant est déclaré, non vérifié. Le marqueur ne dit pas qu''il y a fraude : il dit
+  qu''un contrôle manque.'
+temoins:
+  ok:
+  - ok/11_meme_ecrivant
+  ko: []

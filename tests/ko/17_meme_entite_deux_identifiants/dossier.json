@@ -1,0 +1,105 @@
+{
+  "schema_version": "pilote-C/0.3",
+  "dossier_id": "ko-17",
+  "reference": {
+    "mrc_release": "v5.7",
+    "ntarch_sha256": "b635836a5d166f3f0f6787429487516ce9967930da0a675bff44e36214a13df3",
+    "profreg_arbre": "804972a55d3b20f6abacd8b69b95754b579bdd05"
+  },
+  "date_controle": 2026,
+  "registres": {
+    "A": {
+      "titulaire": "SIREN:552100554",
+      "nature": "organisation",
+      "ecrivant": "SIREN:552100554",
+      "ancrage": {
+        "traduction_uri_ref": "R:banque:compte-client",
+        "regime": "PCG"
+      },
+      "lignes": [
+        {
+          "id": "a1",
+          "contrepartie": "LEI:969500ABCDEFGHIJ1234",
+          "typage": "C+",
+          "montant": {
+            "valeur": 100,
+            "valorimetre": "EUR"
+          },
+          "traductions": [
+            {
+              "regime": "PCG",
+              "statut": "SANS_TRADUCTION_DECLAREE"
+            }
+          ]
+        }
+      ],
+      "regimes_choisis": [
+        {
+          "code": "PCG",
+          "famille": "financier"
+        }
+      ]
+    },
+    "B": {
+      "titulaire": "LEI:969500ABCDEFGHIJ1234",
+      "nature": "organisation",
+      "ecrivant": "LEI:969500ABCDEFGHIJ1234",
+      "ancrage": {
+        "traduction_uri_ref": "R:emprunteur:512",
+        "regime": "PCG"
+      },
+      "lignes": [
+        {
+          "id": "b1",
+          "contrepartie": "SIREN:552100554",
+          "typage": "D+",
+          "montant": {
+            "valeur": 100,
+            "valorimetre": "EUR"
+          },
+          "traductions": [
+            {
+              "regime": "PCG",
+              "statut": "SANS_TRADUCTION_DECLAREE"
+            }
+          ]
+        }
+      ],
+      "regimes_choisis": [
+        {
+          "code": "PCG",
+          "famille": "financier"
+        }
+      ]
+    }
+  },
+  "lien_entre_titulaires": "AUCUN",
+  "evidence": [
+    {
+      "id": "temoin-lean",
+      "type": "piece_autre",
+      "ref": "ProfReg, arbre 68c98f774af444d541be298224b02e2c3d75c074 (témoins Lean)",
+      "auteur": "P. M.",
+      "methode": "transcription d'un témoin Lean"
+    }
+  ],
+  "lifecycle": {
+    "proposal": {
+      "statut": "PROPOSEE",
+      "auteur": "P. M.",
+      "date": "2026-10-03",
+      "origine": "humain"
+    },
+    "formal_control": null,
+    "human_validation": null,
+    "opposability": {
+      "statut": "non_ouverte"
+    }
+  },
+  "equivalences_identifiants": [
+    [
+      "SIREN:552100554",
+      "LEI:969500ABCDEFGHIJ1234"
+    ]
+  ]
+}

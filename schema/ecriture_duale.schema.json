@@ -1,0 +1,1358 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/pierre2M/mrc-script/schema/ecriture_duale.schema.json",
+  "title": "MRC v5.7 — pilote C v0.3 : dossier d'écriture duale entre titulaires",
+  "description": "SPDX-License-Identifier: CC-BY-NC-SA-4.0. Dossier soumis au registre pilote : deux registres à titulaire et leurs lignes réciproques (NT-ARCH §8.5.0 ; PR-35). L'écriture duale est une PROPRIÉTÉ du couple de registres, non une condition de bonne formation d'une inscription (D-ED-3) : un écart n'est pas un défaut du dossier, il est porté dans l'état de rapprochement. Les champs calculés (état de rapprochement, solde du maintien, écriture duale, marqueurs) ne figurent pas ici : ils se calculent, ils ne se déclarent pas.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "dossier_id",
+    "reference",
+    "date_controle",
+    "registres",
+    "evidence",
+    "lifecycle"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "pilote-C/0.3",
+      "description": "Version du schéma. Seule pilote-C/0.3 est contrôlée (décision du porteur du 9/12/2026, fichier d'état du set n° 131 : migration des vecteurs, v0.2 retirée, comme E-7.3 (ii) pour la v0.1) ; un dossier d'une autre version rend CONTROLE_NON_APPLICABLE."
+    },
+    "dossier_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9._-]+$"
+    },
+    "reference": {
+      "description": "Base de conformité : empreinte de NT-ARCH (manifeste du set) et arbre git de ProfReg.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mrc_release",
+        "ntarch_sha256",
+        "profreg_arbre"
+      ],
+      "properties": {
+        "mrc_release": {
+          "const": "v5.7"
+        },
+        "ntarch_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "profreg_arbre": {
+          "description": "Arbre git de l'état de ProfReg contre lequel le dossier est contrôlé (identique en local et dans l'unique commit publié).",
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        }
+      }
+    },
+    "date_controle": {
+      "description": "Année de contrôle : PR-37 compare la date de réexamen d'une déclaration à cette année (`enVigueur`). Aucune autre date n'est modélisée (PR-35, reste de traduction 4).",
+      "type": "integer",
+      "minimum": 1900,
+      "maximum": 9999
+    },
+    "registres": {
+      "description": "Exactement deux registres, A et B. Les titulaires doivent être distincts (règle C-02).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "A",
+        "B"
+      ],
+      "properties": {
+        "A": {
+          "$ref": "#/$defs/registre"
+        },
+        "B": {
+          "$ref": "#/$defs/registre"
+        }
+      }
+    },
+    "designations_controle": {
+      "description": "CONV-16 révisée (PR-60 ; décision n° 92) : chaque registre désigne son instance de contrôle, par une désignation arrêtée, et en déclare la composition. L'instance commune est celle que les deux registres désignent avec la même composition (deux compositions divergentes ne font pas d'instance commune). Seule la formation d'arbitrage — membres ni A ni B, non liés — arbitre ; sans composition déclarée par les deux, ou formation vide : [ÉCART SANS FORMATION D'ARBITRAGE].",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "registre",
+          "instance",
+          "mode"
+        ],
+        "properties": {
+          "registre": {
+            "$ref": "#/$defs/entite"
+          },
+          "instance": {
+            "$ref": "#/$defs/entite"
+          },
+          "mode": {
+            "$ref": "#/$defs/mode_declaration"
+          },
+          "evidence": {
+            "$ref": "#/$defs/evidence_refs"
+          },
+          "composition": {
+            "description": "Composition déclarée de l'instance (CONV-16 ; PR-60 `Composition`). Inclusive : elle peut compter les titulaires A et B et des membres liés à l'un d'eux. `lie` est une déclaration, sans valeur par défaut (CONV-16 (ii)).",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "personne",
+                "lie"
+              ],
+              "properties": {
+                "personne": {
+                  "$ref": "#/$defs/entite"
+                },
+                "lie": {
+                  "type": "boolean",
+                  "description": "Lié à l'un des titulaires au sens d'ISA 550 §10(b) (déclaré)."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "evidence": {
+      "description": "Pièces du dossier. Distinct de `rule_trace` : une pièce atteste un fait déclaré ; elle n'est jamais un résultat de contrôle.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "type",
+          "ref",
+          "auteur",
+          "methode"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9._-]+$"
+          },
+          "type": {
+            "enum": [
+              "releve",
+              "extrait_registre",
+              "declaration_concernes",
+              "deliberation",
+              "designation",
+              "piece_autre"
+            ]
+          },
+          "ref": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "auteur": {
+            "type": "string",
+            "minLength": 1
+          },
+          "methode": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "rule_trace": {
+      "description": "Rempli par le contrôle formel seulement (phase 2 : `mrc-check`). Une entrée par règle évaluée. Distinct de `evidence`.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "regle",
+          "resultat"
+        ],
+        "properties": {
+          "regle": {
+            "type": "string",
+            "pattern": "^C-[0-9]{2}$"
+          },
+          "resultat": {
+            "enum": [
+              "satisfaite",
+              "non_satisfaite",
+              "sans_objet"
+            ]
+          },
+          "effet": {
+            "enum": [
+              "E1",
+              "E2",
+              "E3",
+              "E4",
+              "E5",
+              "E6",
+              "E7",
+              "E0"
+            ]
+          },
+          "marqueur": {
+            "type": "string"
+          },
+          "lean_ref": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "lifecycle": {
+      "$ref": "#/$defs/lifecycle"
+    },
+    "equivalences_identifiants": {
+      "description": "Décision n° 96 (NT-ARCH §8.5.0, hypothèse de liaison de l'identité) : classes d'identifiants désignant une même entité (par exemple un SIREN et un LEI). Le contrôle les ramène au premier identifiant de la classe avant toute comparaison. Déclaration, non vérifiée.",
+      "type": "array",
+      "items": {
+        "type": "array",
+        "minItems": 2,
+        "uniqueItems": true,
+        "items": {
+          "$ref": "#/$defs/entite"
+        }
+      }
+    },
+    "lien_entre_titulaires": {
+      "description": "Décision n° 96 : lien déclaré entre les titulaires A et B (patron des parties liées, ISA 550 §10(b) ; `lie` de PR-60). AUCUN : pas de marqueur ; autre valeur : [TITULAIRES LIÉS] ; absent : [LIEN ENTRE TITULAIRES NON DÉCLARÉ]. Marqueurs E5, non refus. Déclaration, non vérifiée. SUBORDINATION (v0.2, décision E-3 ; PR-42 `sous_subordination_meme_regle`) : le titulaire d'un registre associé et son organisation.",
+      "enum": [
+        "AUCUN",
+        "MEME_GROUPE",
+        "CONTROLE",
+        "SUBORDINATION",
+        "AUTRE"
+      ]
+    }
+  },
+  "$defs": {
+    "entite": {
+      "description": "Identifiant stable : LEI, SIREN, identifiant d'instance de gestion (OLGE/PLE/CLE) ou DID (NT-ARCH §8.5.0). Le gabarit `did:registre:communalite:` n'est pas arrêté (§8.5.0, RESTE À FAIRE).",
+      "type": "string",
+      "pattern": "^(LEI:[A-Z0-9]{20}|SIREN:[0-9]{9}|INSTANCE:[A-Za-z0-9._-]+|did:[a-z0-9]+:[A-Za-z0-9._:%-]+|PILOTE:[A-Za-z0-9._-]+)$"
+    },
+    "evidence_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "mode_declaration": {
+      "description": "PR-37 `ModeDeclaration` : arrêtée par les concernés (AX-7), ratifiée, ou non déclarée (refuse, n'autorise pas).",
+      "enum": [
+        "arretee",
+        "ratifiee",
+        "nonDeclare"
+      ]
+    },
+    "registre": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "titulaire",
+        "nature",
+        "ecrivant",
+        "ancrage",
+        "lignes"
+      ],
+      "properties": {
+        "titulaire": {
+          "$ref": "#/$defs/entite"
+        },
+        "nature": {
+          "description": "Nature du titulaire (ontologie v0.4 `mrc:NatureTitulaire` ; P-b : une organisation relève de PR-36 et PR-63, un milieu ou un collectif humain de PR-37).",
+          "enum": [
+            "organisation",
+            "milieu",
+            "collectifHumain"
+          ]
+        },
+        "ecrivant": {
+          "description": "L'agent qui écrit le registre (décision D-2/V-a). Organisation : elle-même (PR-63). Milieu ou collectif : celui que désigne la déclaration des concernés (PR-37).",
+          "$ref": "#/$defs/entite"
+        },
+        "ancrage": {
+          "$ref": "#/$defs/ancrage"
+        },
+        "lignes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ligne"
+          }
+        },
+        "communication": {
+          "description": "PR-40 (hors noyau) : ce registre a-t-il été communiqué à l'autre titulaire ? Qualifie l'écart (constaté, non vérifiable, refusé, contesté) ; ne le change pas.",
+          "enum": [
+            "extraitCommunique",
+            "nonCommunique",
+            "refuse"
+          ]
+        },
+        "registre_du_milieu": {
+          "$ref": "#/$defs/registre_du_milieu"
+        },
+        "regimes_choisis": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/regime_choisi"
+          }
+        },
+        "perimetre": {
+          "description": "Périmètre du registre (ontologie `mrc:perimetre`, décision F-2 : GROUPE, EPIC…).",
+          "type": "string",
+          "minLength": 1
+        },
+        "reprises": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/reprise"
+          }
+        },
+        "association": {
+          "$ref": "#/$defs/association"
+        },
+        "points_de_donnee": {
+          "description": "v0.3 (X20) : points de donnée des référentiels de durabilité choisis par le registre (C-17).",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/point_de_donnee"
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "nature": {
+                "const": "organisation"
+              }
+            }
+          },
+          "then": {
+            "not": {
+              "required": [
+                "registre_du_milieu"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "association"
+            ]
+          },
+          "then": {
+            "required": [
+              "registre_du_milieu"
+            ],
+            "properties": {
+              "nature": {
+                "const": "collectifHumain"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "ancrage": {
+      "description": "NT-ARCH §8.5.0 : toute écriture T porte au moins un ancrage ; écriture duale : un par côté (PR-31). Absent ou vide : refus (E1). v0.3 (décision X1 du porteur, 9/12/2026) : un ancrage de comptabilité tenue déclare son régime (`regime`), financier, qui doit figurer parmi les régimes choisis du registre (sinon `[RÉGIME NON DÉCLARÉ]`, C-15).",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "traduction_uri_ref": {
+          "description": "Comptabilité tenue : pointeur vers la traduction R ; son régime est déclaré dans `regime` (v0.3).",
+          "type": "string",
+          "minLength": 1
+        },
+        "regime": {
+          "description": "v0.3 (X1) : régime de la traduction pointée — un régime financier admis (§8.4). Exigé avec `traduction_uri_ref`, interdit sans lui.",
+          "$ref": "#/$defs/regime_financier"
+        },
+        "inscription_communalite_uri_ref": {
+          "description": "Registre de communalité : clé composite entité × registre × inscription, et triplet porteur (Annexe H §H.1).",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "entite",
+            "registre",
+            "inscription"
+          ],
+          "properties": {
+            "entite": {
+              "$ref": "#/$defs/entite"
+            },
+            "registre": {
+              "type": "string",
+              "minLength": 1
+            },
+            "inscription": {
+              "type": "string",
+              "minLength": 1
+            },
+            "triplet_porteur": {
+              "description": "Entité, personne qui inscrit, rôle qui l'habilite (patron vLEI). Incomplet : E3 (Annexe §A.15.11).",
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "entite": {
+                  "$ref": "#/$defs/entite"
+                },
+                "personne": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "role": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "traduction_uri_ref"
+            ]
+          },
+          "then": {
+            "required": [
+              "regime"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "regime"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "ligne": {
+      "description": "PR-35 `Ligne` : la contrepartie est NOMMÉE ; typage de la grammaire P-C-E-D-e-d, dont seuls les quatre de PR-20 (`TypageIA`) sont instruits par le pilote C ; montant dans le valorimètre du registre. Une ligne peut porter le second côté de son écriture dans le même livre (`typage_interne`) et nommer sa ligne miroir chez l'autre titulaire (`miroir`) : l'écriture duale se contrôle alors en quatre couples (PR-62 ; règles C-03 et C-13, étape 3 du programme mrc-pced).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "contrepartie",
+        "typage",
+        "montant"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9._-]+$"
+        },
+        "contrepartie": {
+          "$ref": "#/$defs/entite"
+        },
+        "typage": {
+          "description": "Typage de la grammaire P-C-E-D-e-d (NT-ARCH §8.5.0, `typage_primitive`). Le pilote C n'instruit que la moitié inter-acteurs (PR-20 `TypageIA` : C+, D+, C-, D-) ; un autre typage de la grammaire est recevable mais hors du périmètre du pilote (CONTROLE_NON_APPLICABLE, décision n° 88). Limite déclarée : le set ne fixe pas la notation des composites (« X+Y ») ; le schéma ne contrôle que la lettre initiale.",
+          "anyOf": [
+            {
+              "enum": [
+                "C+",
+                "D+",
+                "C-",
+                "D-"
+              ]
+            },
+            {
+              "type": "string",
+              "pattern": "^[PCEDed]"
+            }
+          ]
+        },
+        "montant": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "valeur",
+            "valorimetre"
+          ],
+          "properties": {
+            "valeur": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "valorimetre": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "libelle": {
+          "type": "string"
+        },
+        "evidence": {
+          "$ref": "#/$defs/evidence_refs"
+        },
+        "typage_interne": {
+          "description": "Second côté de la même écriture, dans le même livre (couple interne `typage ↔ typage_interne`, lieu « un livre »). Avec `miroir`, la ligne entre dans le contrôle à quatre couples (PR-62 `bienFormee4`, table au 08/12 `branches0812`, décisions n° 102 à 104) : un couple dans chaque livre et deux miroirs (`typage` ↔ `typage` de la ligne miroir, `typage_interne` ↔ `typage_interne`). Typages simples seulement ; `e` et `d` sans signe (signe neutre, §8.5.1bis).",
+          "enum": [
+            "P+",
+            "P-",
+            "C+",
+            "C-",
+            "E+",
+            "E-",
+            "D+",
+            "D-",
+            "e",
+            "d"
+          ]
+        },
+        "miroir": {
+          "description": "Identifiant de la ligne miroir dans le registre de l'autre titulaire (contrôle à quatre couples). Une ligne miroir introuvable, ou sans `typage_interne`, laisse la ligne sans miroir : c'est un écart (l'écriture duale est fausse), non un défaut du dossier.",
+          "type": "string",
+          "pattern": "^[A-Za-z0-9._-]+$"
+        },
+        "ancrage": {
+          "description": "Ancrage propre de ce côté (décision D-1 : l'ancrage est porté par le côté). Absent : l'ancrage du registre vaut. Présent et vide : refus C-01.",
+          "$ref": "#/$defs/ancrage"
+        },
+        "traductions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/traduction"
+          }
+        },
+        "mesures": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/mesure"
+          }
+        },
+        "arite": {
+          "description": "Arité déclarée (ontologie `mrc:arite`) : interActeurs (ligne simple), intraEtInterActeurs (écriture à quatre couples : `typage_interne` et `miroir`), troisLivres (hors du pilote : CONTROLE_NON_APPLICABLE). Contredite par la ligne : `[ARITÉ DÉCLARÉE CONTREDITE]` (C-03, E3).",
+          "enum": [
+            "interActeurs",
+            "intraEtInterActeurs",
+            "troisLivres"
+          ]
+        },
+        "valide_par": {
+          "description": "Qui a validé cette écriture, pour un registre associé (PR-63 `issueValidation`) : un organe de l'organisation → refus (C-16) ; ni l'écrivant ni un concerné → en attente.",
+          "$ref": "#/$defs/entite"
+        }
+      },
+      "dependentSchemas": {
+        "typage_interne": {
+          "required": [
+            "miroir"
+          ],
+          "properties": {
+            "typage": {
+              "enum": [
+                "P+",
+                "P-",
+                "C+",
+                "C-",
+                "E+",
+                "E-",
+                "D+",
+                "D-",
+                "e",
+                "d"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "registre_du_milieu": {
+      "description": "PR-37 : quand ce registre est celui d'un milieu ou d'un collectif humain. Le registre est opposable seulement si la déclaration des concernés est valide à la date de contrôle et si le maintien nomme ce registre (CONV-11). Sinon l'écart envers le titulaire reste inscrit.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "declaration",
+        "maintien"
+      ],
+      "properties": {
+        "declaration": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "titulaire",
+            "nature",
+            "inclusion",
+            "concernes",
+            "ecrivant",
+            "interprete",
+            "mode",
+            "reexamen"
+          ],
+          "properties": {
+            "titulaire": {
+              "$ref": "#/$defs/entite"
+            },
+            "nature": {
+              "enum": [
+                "milieu",
+                "collectifHumain"
+              ]
+            },
+            "inclusion": {
+              "description": "Règle qui dit qui est concerné. `null` : liste close sans règle — refusée.",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "concernes": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/entite"
+              }
+            },
+            "ecrivant": {
+              "$ref": "#/$defs/entite"
+            },
+            "interprete": {
+              "description": "Qui décrit l'état à maintenir. `null` : refusé.",
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/entite"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "mode": {
+              "$ref": "#/$defs/mode_declaration"
+            },
+            "reexamen": {
+              "description": "Année limite de réexamen. `null` : aucun réexamen prévu — refusé.",
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "evidence": {
+              "$ref": "#/$defs/evidence_refs"
+            }
+          }
+        },
+        "maintien": {
+          "description": "CONV-11 : maintien structuré (MaintienCONV11). Le solde n'est pas un champ : il est calculé (dû − payé, tronqué à 0). `null` : maintien non structuré. Lecture des champs (décision n° 84) : `porteur` = le déclarant ; `contrepartie` = celle envers qui le maintien est dû. Le registre est opposable seulement si le maintien nomme ce registre ET est dû à son titulaire (décision n° 89).",
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "porteur",
+                "contrepartie",
+                "registre",
+                "situation",
+                "horizon",
+                "critere"
+              ],
+              "properties": {
+                "porteur": {
+                  "$ref": "#/$defs/entite"
+                },
+                "contrepartie": {
+                  "$ref": "#/$defs/entite"
+                },
+                "registre": {
+                  "description": "Le registre qui porte le maintien, désigné par son titulaire.",
+                  "$ref": "#/$defs/entite"
+                },
+                "situation": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "du",
+                    "paye"
+                  ],
+                  "properties": {
+                    "du": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "paye": {
+                      "type": "integer",
+                      "minimum": 0
+                    }
+                  }
+                },
+                "horizon": {
+                  "type": "integer"
+                },
+                "critere": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "lifecycle": {
+      "description": "Quatre statuts séparés. Aucun ne se déduit d'un autre : un contrôle conforme n'est pas une validation ; une validation n'est pas une opposabilité.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "proposal",
+        "formal_control",
+        "human_validation",
+        "opposability"
+      ],
+      "properties": {
+        "proposal": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "statut",
+            "auteur",
+            "date",
+            "origine"
+          ],
+          "properties": {
+            "statut": {
+              "description": "Statut de la proposition à sa soumission. Seule valeur admise : un proposant (humain ou agent) ne produit que des propositions.",
+              "const": "PROPOSEE"
+            },
+            "auteur": {
+              "type": "string",
+              "minLength": 1
+            },
+            "date": {
+              "type": "string",
+              "format": "date"
+            },
+            "origine": {
+              "enum": [
+                "humain",
+                "agent"
+              ]
+            },
+            "provenance": {
+              "description": "Exigée quand `origine` vaut `agent` (phase 3.1) : de quoi rejouer la proposition. Le fichier est signé à part (`<fichier>.sig`, clé de l'agent, espace de noms `mrc-proposition`).",
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "fournisseur",
+                "modele",
+                "gabarit_sha256",
+                "entree_sha256",
+                "schema_sha256",
+                "rules_sha256",
+                "agent_version"
+              ],
+              "properties": {
+                "fournisseur": {
+                  "enum": [
+                    "anthropic",
+                    "rejeu"
+                  ]
+                },
+                "modele": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "gabarit_sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "entree_sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "reponse_sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "schema_sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "rules_sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "agent_version": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "origine": {
+                    "const": "agent"
+                  }
+                },
+                "required": [
+                  "origine"
+                ]
+              },
+              "then": {
+                "required": [
+                  "provenance"
+                ]
+              }
+            }
+          ]
+        },
+        "formal_control": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "issue",
+                "outil",
+                "date"
+              ],
+              "properties": {
+                "issue": {
+                  "description": "refuse : au moins un E1 ; en_attente : E2, ou E0 (règle dont l’effet n’est pas classé par le set, remontée au porteur) ; mal_forme : E3 ou E4 ; conforme_marque : E5 ou E6 seulement ; conforme : aucun effet.",
+                  "enum": [
+                    "refuse",
+                    "en_attente",
+                    "mal_forme",
+                    "conforme_marque",
+                    "conforme"
+                  ]
+                },
+                "outil": {
+                  "type": "string"
+                },
+                "date": {
+                  "type": "string",
+                  "format": "date"
+                }
+              }
+            }
+          ]
+        },
+        "human_validation": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "decision",
+                "validateur",
+                "date",
+                "motif"
+              ],
+              "properties": {
+                "decision": {
+                  "description": "validee : inscrite au registre pilote, avec ses marqueurs (la validation n'efface aucun marqueur) ; retournee : renvoyée au proposant ; rejetee. Un contrôle `refuse` n'admet que `rejetee`. Avec un examen : `validee` exige que toutes les écritures soient comprises et validées ; une précision demandée conduit à `retournee` ; une écriture refusée conduit à `rejetee` ou `retournee`.",
+                  "enum": [
+                    "validee",
+                    "retournee",
+                    "rejetee"
+                  ]
+                },
+                "validateur": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "date": {
+                  "type": "string",
+                  "format": "date"
+                },
+                "motif": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "examen": {
+                  "description": "Validation explicite (banc d'essai, 09/10/2026) : la décision s'appuie sur la fiche de lecture du dossier, sur un avis par écriture, et le cas échéant sur le journal des questions posées à l'agent d'explicitation. Exigé pour toute inscription au registre pilote (tools/valider.py, tools/check_registre.py).",
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "fiche_sha256",
+                    "lignes"
+                  ],
+                  "properties": {
+                    "fiche_sha256": {
+                      "description": "Empreinte de la fiche de lecture lue par le validateur (tools/fiche.py).",
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$"
+                    },
+                    "journal_sha256": {
+                      "description": "Empreinte du journal des questions et réponses (agent/expliquer.py), s'il y en a eu.",
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$"
+                    },
+                    "questions": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "lignes": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "ligne",
+                          "avis"
+                        ],
+                        "properties": {
+                          "ligne": {
+                            "type": "string"
+                          },
+                          "avis": {
+                            "description": "comprise_validee : le validateur a compris l'écriture et la tient pour juste ; precision_demandee : il ne peut pas se prononcer sans précision du proposant ; refusee : il la tient pour fausse ou injustifiée.",
+                            "enum": [
+                              "comprise_validee",
+                              "precision_demandee",
+                              "refusee"
+                            ]
+                          },
+                          "motif": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "opposability": {
+          "description": "Phase pilote : aucune sortie n'est opposable. L'opposabilité relève d'une décision de l'instance du registre, non du dépôt.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "statut"
+          ],
+          "properties": {
+            "statut": {
+              "const": "non_ouverte"
+            }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "formal_control": {
+                "type": "object",
+                "properties": {
+                  "issue": {
+                    "const": "refuse"
+                  }
+                },
+                "required": [
+                  "issue"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "human_validation": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "decision": {
+                        "const": "rejetee"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "formal_control": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "human_validation": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "regime": {
+      "description": "Régime admis (NT-ARCH §8.4) ou référentiel de durabilité (§8.4ter) ; ontologie mrc-pced v0.4, `mrc:Regime`.",
+      "enum": [
+        "IFRS",
+        "PCG",
+        "PCP",
+        "CARE",
+        "GESTION",
+        "ESRS_SET1",
+        "ESRS_REVISES",
+        "VS",
+        "VSME",
+        "IFRS_S1",
+        "IFRS_S2"
+      ]
+    },
+    "regime_choisi": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "code",
+        "famille"
+      ],
+      "properties": {
+        "code": {
+          "$ref": "#/$defs/regime"
+        },
+        "famille": {
+          "enum": [
+            "financier",
+            "extraFinancier"
+          ]
+        }
+      },
+      "description": "Régime choisi par le titulaire du registre (décision E-2 ; PR-63 `RegimeChoisi`). CARE peut être déclaré dans l'une ou l'autre famille."
+    },
+    "traduction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "regime",
+        "statut"
+      ],
+      "description": "Statut de traduction de la ligne dans un régime choisi (décision E-2a). TRADUITE : la traduction est pointée — régime financier : `traduction_uri_ref` et mouvement M ; référentiel de durabilité : `point_de_donnee`, le point du registre qui agrège la ligne (v0.3, décision X20 : la traduction dans un référentiel de durabilité est un point de donnée, F-3). SANS_TRADUCTION_DECLAREE : l'absence est déclarée. Une ligne sans entrée pour un régime choisi, et qu'aucun point de ce référentiel n'agrège, est NONDECLARE : `[TRADUCTION NON DÉCLARÉE]` (C-15, E5).",
+      "properties": {
+        "regime": {
+          "$ref": "#/$defs/regime"
+        },
+        "statut": {
+          "enum": [
+            "TRADUITE",
+            "SANS_TRADUCTION_DECLAREE"
+          ]
+        },
+        "traduction_uri_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "mouvement": {
+          "description": "Mouvement M de la sous-couche R (NT-ARCH §8.4, seize valeurs a à p ; ontologie `mrc:MouvementType`). v0.3 (décision X2 du porteur) : exigé pour toute traduction TRADUITE dans un régime financier, quel que soit le registre (comptabilité tenue ou journal étendu) — sinon `[MOUVEMENT NON DÉCLARÉ]` (C-15, E4) ; jamais pour un référentiel de durabilité ni pour l'ancrage.",
+          "enum": [
+            "a",
+            "b",
+            "c",
+            "d",
+            "e",
+            "f",
+            "g",
+            "h",
+            "i",
+            "j",
+            "k",
+            "l",
+            "m",
+            "n",
+            "o",
+            "p"
+          ]
+        },
+        "point_de_donnee": {
+          "description": "v0.3 (X20) : identifiant du point de donnée du même registre qui traduit la ligne dans ce référentiel de durabilité. Le point doit relever de ce référentiel et agréger la ligne, sinon `[STATUT CONTREDIT PAR LES POINTS]` (C-15, E4).",
+          "type": "string",
+          "pattern": "^[A-Za-z0-9._-]+$"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "regime": {
+                "$ref": "#/$defs/referentiel_durabilite"
+              }
+            }
+          },
+          "then": {
+            "allOf": [
+              {
+                "not": {
+                  "required": [
+                    "traduction_uri_ref"
+                  ]
+                }
+              },
+              {
+                "not": {
+                  "required": [
+                    "mouvement"
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "statut": {
+                      "const": "TRADUITE"
+                    }
+                  }
+                },
+                "then": {
+                  "required": [
+                    "point_de_donnee"
+                  ]
+                },
+                "else": {
+                  "not": {
+                    "required": [
+                      "point_de_donnee"
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          "else": {
+            "allOf": [
+              {
+                "not": {
+                  "required": [
+                    "point_de_donnee"
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "statut": {
+                      "const": "TRADUITE"
+                    }
+                  }
+                },
+                "then": {
+                  "required": [
+                    "traduction_uri_ref"
+                  ]
+                },
+                "else": {
+                  "not": {
+                    "required": [
+                      "traduction_uri_ref"
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "mesure": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "valeur",
+        "unite"
+      ],
+      "description": "Mesure supplémentaire de la ligne (F-7) : un même côté peut porter plusieurs mesures (EUR, MWh, tCO2e…).",
+      "properties": {
+        "valeur": {
+          "type": "number"
+        },
+        "unite": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "reprise": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ligne",
+        "source"
+      ],
+      "description": "Ligne reprise d'un dépôt ESEF dans le journal étendu (décisions E-1, F-1 ; ontologie `mrc:LigneReprise`, `mrc:SourceXBRL`).",
+      "properties": {
+        "ligne": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9._-]+$"
+        },
+        "source": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "instance_sha256",
+            "id_fait",
+            "concept",
+            "contexte"
+          ],
+          "properties": {
+            "instance_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "id_fait": {
+              "type": "string",
+              "minLength": 1
+            },
+            "concept": {
+              "description": "QName du concept XBRL (ex. `ifrs-full:Revenue`). Un concept d'extension garde son `ancrage_ifrs` (règlement ESEF).",
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9_-]*:[A-Za-z0-9_.-]+$"
+            },
+            "ancrage_ifrs": {
+              "type": "string",
+              "pattern": "^ifrs-full:[A-Za-z0-9_.-]+$"
+            },
+            "contexte": {
+              "type": "string",
+              "minLength": 1
+            },
+            "est_total": {
+              "description": "Le fait est le total d'une règle de calcul publiée : il ne se reprend pas (F-1) — `[TOTAL REPRIS]` (C-15).",
+              "type": "boolean"
+            }
+          }
+        }
+      }
+    },
+    "association": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "organisation",
+        "organes"
+      ],
+      "description": "Registre d'un collectif associé à une organisation (décisions E-3a (ii)–(iii), F-5 ; PR-63 `RegistreAssocie`). Exige `registre_du_milieu` (déclaration des concernés du collectif) et la nature `collectifHumain`.",
+      "properties": {
+        "organisation": {
+          "$ref": "#/$defs/entite"
+        },
+        "statut_organisation": {
+          "description": "Position déclarée de l'organisation. Absente : `[POSITION DE L'ORGANISATION NON DÉCLARÉE]` (C-16, E5). Elle ne change pas l'issue de la validation (PR-63).",
+          "enum": [
+            "ACCEPTE",
+            "REFUSE",
+            "NON_SOLLICITEE"
+          ]
+        },
+        "organes": {
+          "description": "Organes de gouvernance déclarés de l'organisation : aucun ne valide les écritures du collectif.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/entite"
+          }
+        }
+      }
+    },
+    "regime_financier": {
+      "description": "Régime en partie double admis (NT-ARCH §8.4) : seul régime d'un ancrage de comptabilité tenue ; une traduction TRADUITE dans un de ces régimes porte son mouvement M (v0.3, décision X2 du porteur).",
+      "enum": [
+        "IFRS",
+        "PCG",
+        "PCP",
+        "CARE",
+        "GESTION"
+      ]
+    },
+    "referentiel_durabilite": {
+      "description": "Référentiel de durabilité (NT-ARCH §8.4ter) : il ne se traduit pas ligne à ligne mais par un point de donnée qui agrège des lignes (décision F-3 ; v0.3, décision X20 du porteur).",
+      "enum": [
+        "ESRS_SET1",
+        "ESRS_REVISES",
+        "VS",
+        "VSME",
+        "IFRS_S1",
+        "IFRS_S2"
+      ]
+    },
+    "point_de_donnee": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "referentiel",
+        "sorte"
+      ],
+      "description": "v0.3 (décision X20 du porteur, 9/12/2026 ; ontologie mrc-pced `mrc:PointDeDonnee`, décisions F-2, F-3, F-4, F-7) : point de donnée d'un référentiel de durabilité, qui agrège des lignes DU MÊME registre (CONV-14 : aucune agrégation entre registres). Contrôles (C-17, E4) : référentiel choisi par le registre ; un point de flux ou de solde agrège au moins une ligne, un point de déclaration n'en agrège aucune ; lignes du registre ; aucun total repris (F-1) ; périmètre du registre (F-2) ; chaque ligne porte une mesure dans le valorimètre du point (F-7).",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9._-]+$"
+        },
+        "referentiel": {
+          "$ref": "#/$defs/referentiel_durabilite"
+        },
+        "sorte": {
+          "description": "Flux, solde ou déclaration (décision F-4 ; ontologie `mrc:sortePoint`).",
+          "enum": [
+            "FLUX",
+            "SOLDE",
+            "DECLARATION"
+          ]
+        },
+        "exigence": {
+          "description": "Exigence ou point du référentiel (ex. « E1-7 §26 c) »), information.",
+          "type": "string",
+          "minLength": 1
+        },
+        "perimetre": {
+          "description": "Périmètre du point (F-2) ; s'il est déclaré, c'est celui du registre.",
+          "type": "string",
+          "minLength": 1
+        },
+        "valorimetre": {
+          "description": "Valorimètre du point (F-7) : chaque ligne agrégée porte une mesure (`mesures`) dans ce valorimètre.",
+          "type": "string",
+          "minLength": 1
+        },
+        "lignes": {
+          "description": "Identifiants des lignes agrégées, dans ce registre.",
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9._-]+$"
+          }
+        },
+        "valeur_publiee": {
+          "description": "Valeur publiée par le titulaire (information ; non recalculée par le pilote).",
+          "type": "number"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,169 @@
+{
+  "schema_version": "pilote-C/0.3",
+  "dossier_id": "ok-13",
+  "reference": {
+    "mrc_release": "v5.7",
+    "ntarch_sha256": "b635836a5d166f3f0f6787429487516ce9967930da0a675bff44e36214a13df3",
+    "profreg_arbre": "804972a55d3b20f6abacd8b69b95754b579bdd05"
+  },
+  "date_controle": 2026,
+  "registres": {
+    "A": {
+      "titulaire": "PILOTE:entreprise",
+      "nature": "organisation",
+      "ecrivant": "PILOTE:entreprise",
+      "ancrage": {
+        "traduction_uri_ref": "R:entreprise:pcg",
+        "regime": "PCG"
+      },
+      "lignes": [
+        {
+          "id": "a1",
+          "contrepartie": "PILOTE:collectif-salaries",
+          "typage": "D+",
+          "montant": {
+            "valeur": 100,
+            "valorimetre": "EUR"
+          },
+          "traductions": [
+            {
+              "regime": "PCG",
+              "statut": "SANS_TRADUCTION_DECLAREE"
+            }
+          ]
+        }
+      ],
+      "regimes_choisis": [
+        {
+          "code": "PCG",
+          "famille": "financier"
+        }
+      ]
+    },
+    "B": {
+      "titulaire": "PILOTE:collectif-salaries",
+      "nature": "collectifHumain",
+      "ecrivant": "PILOTE:collectif-salaries",
+      "ancrage": {
+        "inscription_communalite_uri_ref": {
+          "entite": "PILOTE:collectif-salaries",
+          "registre": "registre-collectif",
+          "inscription": "insc-1",
+          "triplet_porteur": {
+            "entite": "PILOTE:collectif-salaries",
+            "personne": "PILOTE:salarie-1",
+            "role": "mandaté par le collectif"
+          }
+        }
+      },
+      "lignes": [
+        {
+          "id": "b1",
+          "contrepartie": "PILOTE:entreprise",
+          "typage": "C+",
+          "montant": {
+            "valeur": 100,
+            "valorimetre": "EUR"
+          },
+          "valide_par": "PILOTE:salarie-1"
+        }
+      ],
+      "registre_du_milieu": {
+        "declaration": {
+          "titulaire": "PILOTE:collectif-salaries",
+          "nature": "collectifHumain",
+          "inclusion": "critere-inclusion-1",
+          "concernes": [
+            "PILOTE:salarie-1",
+            "PILOTE:salarie-2"
+          ],
+          "ecrivant": "PILOTE:collectif-salaries",
+          "interprete": "PILOTE:delegue",
+          "mode": "arretee",
+          "reexamen": 2030
+        },
+        "maintien": {
+          "porteur": "PILOTE:collectif-salaries",
+          "contrepartie": "PILOTE:collectif-salaries",
+          "registre": "PILOTE:collectif-salaries",
+          "situation": {
+            "du": 100,
+            "paye": 60
+          },
+          "horizon": 2030,
+          "critere": "critere-inclusion-1"
+        }
+      },
+      "association": {
+        "organisation": "PILOTE:entreprise",
+        "organes": [
+          "PILOTE:conseil-administration"
+        ],
+        "statut_organisation": "REFUSE"
+      }
+    }
+  },
+  "lien_entre_titulaires": "SUBORDINATION",
+  "designations_controle": [
+    {
+      "registre": "PILOTE:entreprise",
+      "instance": "PILOTE:commission-paritaire",
+      "mode": "arretee",
+      "composition": [
+        {
+          "personne": "PILOTE:entreprise",
+          "lie": false
+        },
+        {
+          "personne": "PILOTE:collectif-salaries",
+          "lie": true
+        },
+        {
+          "personne": "PILOTE:inspecteur",
+          "lie": false
+        }
+      ]
+    },
+    {
+      "registre": "PILOTE:collectif-salaries",
+      "instance": "PILOTE:commission-paritaire",
+      "mode": "arretee",
+      "composition": [
+        {
+          "personne": "PILOTE:entreprise",
+          "lie": false
+        },
+        {
+          "personne": "PILOTE:collectif-salaries",
+          "lie": true
+        },
+        {
+          "personne": "PILOTE:inspecteur",
+          "lie": false
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "construit",
+      "type": "piece_autre",
+      "ref": "Vecteur construit pour le schéma v0.2 (décision E-7, 9/12/2026)",
+      "auteur": "P. M.",
+      "methode": "collectif associé, organisation qui refuse (E-3a (ii)–(iii))"
+    }
+  ],
+  "lifecycle": {
+    "proposal": {
+      "statut": "PROPOSEE",
+      "auteur": "P. M.",
+      "date": "2026-12-09",
+      "origine": "humain"
+    },
+    "formal_control": null,
+    "human_validation": null,
+    "opposability": {
+      "statut": "non_ouverte"
+    }
+  }
+}
