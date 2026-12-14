@@ -1,0 +1,9 @@
+{
+  "schema_valide": true,
+  "calculs": null,
+  "effets": [],
+  "issue": "en_attente",
+  "hors_perimetre": true,
+  "theoremes": [],
+  "note": "Décision n° 88 : `E+` est un typage de la grammaire (NT-ARCH §8.5.0) ; le pilote C n'instruit que C+, D+, C-, D- (PR-20). CONTROLE_NON_APPLICABLE, aucun effet : hors périmètre du pilote, non refusé au titre du set."
+}

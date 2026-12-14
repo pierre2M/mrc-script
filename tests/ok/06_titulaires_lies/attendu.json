@@ -1,0 +1,32 @@
+{
+  "schema_valide": true,
+  "calculs": {
+    "ancrage": {
+      "A": true,
+      "B": true
+    },
+    "titulaires_distincts": true,
+    "lien_entre_titulaires": "MEME_GROUPE",
+    "ecriture_duale": true,
+    "etat_rapprochement": {
+      "A_vers_B": [],
+      "B_vers_A": []
+    },
+    "concordante": true,
+    "instance_commune": null
+  },
+  "effets": [
+    {
+      "regle": "C-12",
+      "code": "E5",
+      "marqueur": "[TITULAIRES LIÉS]"
+    }
+  ],
+  "issue": "conforme_marque",
+  "theoremes": [
+    "PR31.deux_comptabilites_tenues_ancrent_une_duale",
+    "PR35.pret_bancaire_est_une_ecriture_duale",
+    "PR35.ecriture_duale_temoin_discriminant"
+  ],
+  "note": "Décision n° 96 : lien déclaré entre titulaires (même groupe) : l'écriture duale reste ancrée et conforme, marquée [TITULAIRES LIÉS] — l'indépendance n'est pas établie."
+}

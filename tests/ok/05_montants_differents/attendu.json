@@ -1,0 +1,23 @@
+{
+  "schema_valide": true,
+  "calculs": {
+    "ancrage": {
+      "A": true,
+      "B": true
+    },
+    "titulaires_distincts": true,
+    "lien_entre_titulaires": "AUCUN",
+    "ecriture_duale": true,
+    "etat_rapprochement": {
+      "A_vers_B": [],
+      "B_vers_A": []
+    },
+    "concordante": false,
+    "instance_commune": null
+  },
+  "effets": [],
+  "issue": "conforme",
+  "theoremes": [
+    "PR35.duale_n_implique_pas_concordante"
+  ]
+}

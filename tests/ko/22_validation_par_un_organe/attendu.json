@@ -1,0 +1,51 @@
+{
+  "schema_valide": true,
+  "calculs": {
+    "ancrage": {
+      "A": true,
+      "B": true
+    },
+    "titulaires_distincts": true,
+    "lien_entre_titulaires": "SUBORDINATION",
+    "ecriture_duale": true,
+    "etat_rapprochement": {
+      "A_vers_B": [],
+      "B_vers_A": []
+    },
+    "concordante": true,
+    "instance_designee": true,
+    "instance_commune": true,
+    "formation_arbitrage": true,
+    "milieu": {
+      "declaration_valide": true,
+      "maintien_structure": true,
+      "bien_forme": true,
+      "solde_maintien": 40
+    },
+    "validations": [
+      {
+        "ligne": "b1",
+        "issue": "refusee"
+      }
+    ],
+    "meme_ecrivant": false
+  },
+  "effets": [
+    {
+      "regle": "C-12",
+      "code": "E5",
+      "marqueur": "[TITULAIRES LIÉS]"
+    },
+    {
+      "regle": "C-16",
+      "code": "E1",
+      "marqueur": "[VALIDATION PAR UN ORGANE DE L'ORGANISATION]"
+    }
+  ],
+  "issue": "refuse",
+  "theoremes": [
+    "PR63.validation_par_un_organe_refusee",
+    "PR63.sans_la_garde_des_organes_le_conseil_validerait"
+  ],
+  "note": "E-3a, F-5 : les écritures du collectif sont validées par le collectif, non par la gouvernance de l'organisation. Validation par le conseil d'administration : refus (PR-63 `validation_par_un_organe_refusee`)."
+}

@@ -1,0 +1,32 @@
+{
+  "schema_valide": true,
+  "calculs": {
+    "ancrage": {
+      "A": true,
+      "B": true
+    },
+    "titulaires_distincts": true,
+    "lien_entre_titulaires": "AUCUN",
+    "ecriture_duale": true,
+    "etat_rapprochement": {
+      "A_vers_B": [],
+      "B_vers_A": []
+    },
+    "concordante": true,
+    "instance_commune": null
+  },
+  "effets": [
+    {
+      "regle": "C-15",
+      "code": "E4",
+      "marqueur": "[RÉGIME NON DÉCLARÉ]"
+    }
+  ],
+  "issue": "mal_forme",
+  "theoremes": [
+    "PR31.deux_comptabilites_tenues_ancrent_une_duale",
+    "PR35.pret_bancaire_est_une_ecriture_duale",
+    "PR35.ecriture_duale_temoin_discriminant"
+  ],
+  "note": "X1 : l'ancrage de la comptabilité tenue B déclare le régime IFRS, que le registre n'a pas choisi (il choisit PCG) ; le régime de l'ancrage est un régime choisi (NT-ARCH §8.5.0, décision E-2). Mal formée, marquée (E4, branche 5)."
+}

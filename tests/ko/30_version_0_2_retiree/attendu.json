@@ -1,0 +1,8 @@
+{
+  "schema_valide": false,
+  "version_retiree": true,
+  "calculs": null,
+  "effets": [],
+  "issue": "en_attente",
+  "note": "Décision du porteur du 9/12/2026 (fichier d'état n° 131), comme E-7.3 (ii) pour la v0.1 : seule la v0.3 du schéma est contrôlée ; un dossier pilote-C/0.2 rend CONTROLE_NON_APPLICABLE, sans décodage."
+}

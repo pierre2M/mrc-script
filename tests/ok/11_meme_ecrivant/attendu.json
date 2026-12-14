@@ -1,0 +1,40 @@
+{
+  "schema_valide": true,
+  "calculs": {
+    "ancrage": {
+      "A": true,
+      "B": true
+    },
+    "titulaires_distincts": true,
+    "lien_entre_titulaires": "AUCUN",
+    "ecriture_duale": true,
+    "etat_rapprochement": {
+      "A_vers_B": [],
+      "B_vers_A": []
+    },
+    "concordante": true,
+    "instance_designee": true,
+    "instance_commune": true,
+    "formation_arbitrage": true,
+    "milieu": {
+      "declaration_valide": true,
+      "maintien_structure": true,
+      "bien_forme": true,
+      "solde_maintien": 40
+    },
+    "meme_ecrivant": true
+  },
+  "effets": [
+    {
+      "regle": "C-14",
+      "code": "E5",
+      "marqueur": "[MÊME ÉCRIVANT DES DEUX CÔTÉS]"
+    }
+  ],
+  "issue": "conforme_marque",
+  "theoremes": [
+    "PR37.ecriture_duale_avec_un_milieu",
+    "PR37.le_milieu_n_ecrit_pas_son_registre"
+  ],
+  "note": "Décision D-3 : deux titulaires distincts écrits par le même agent restent une écriture duale ; le contrôle croisé de deux écrivants indépendants manque — marqueur, non refus."
+}

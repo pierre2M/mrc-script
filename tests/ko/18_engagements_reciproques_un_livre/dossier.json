@@ -1,0 +1,105 @@
+{
+  "schema_version": "pilote-C/0.3",
+  "dossier_id": "ko-18",
+  "reference": {
+    "mrc_release": "v5.7",
+    "ntarch_sha256": "c8efea853d0d72d912c95d0bef7ecb470a6b7b26f562ad5621e98b1ad8006778",
+    "profreg_arbre": "9e493366512aa0c21930f80a002c2077a2939094"
+  },
+  "date_controle": 2026,
+  "registres": {
+    "A": {
+      "titulaire": "PILOTE:acheteur",
+      "nature": "organisation",
+      "ecrivant": "PILOTE:acheteur",
+      "ancrage": {
+        "traduction_uri_ref": "R:acheteur:livre",
+        "regime": "PCG"
+      },
+      "lignes": [
+        {
+          "id": "a1",
+          "contrepartie": "PILOTE:prestataire",
+          "typage": "C+",
+          "montant": {
+            "valeur": 100,
+            "valorimetre": "EUR"
+          },
+          "typage_interne": "D+",
+          "miroir": "b1",
+          "libelle": "échange promis non exécuté, inscrit brut",
+          "traductions": [
+            {
+              "regime": "PCG",
+              "statut": "SANS_TRADUCTION_DECLAREE"
+            }
+          ]
+        }
+      ],
+      "regimes_choisis": [
+        {
+          "code": "PCG",
+          "famille": "financier"
+        }
+      ]
+    },
+    "B": {
+      "titulaire": "PILOTE:prestataire",
+      "nature": "organisation",
+      "ecrivant": "PILOTE:prestataire",
+      "ancrage": {
+        "traduction_uri_ref": "R:prestataire:livre",
+        "regime": "PCG"
+      },
+      "lignes": [
+        {
+          "id": "b1",
+          "contrepartie": "PILOTE:acheteur",
+          "typage": "D+",
+          "montant": {
+            "valeur": 100,
+            "valorimetre": "EUR"
+          },
+          "typage_interne": "C+",
+          "miroir": "a1",
+          "libelle": "échange promis non exécuté, inscrit brut",
+          "traductions": [
+            {
+              "regime": "PCG",
+              "statut": "SANS_TRADUCTION_DECLAREE"
+            }
+          ]
+        }
+      ],
+      "regimes_choisis": [
+        {
+          "code": "PCG",
+          "famille": "financier"
+        }
+      ]
+    }
+  },
+  "lien_entre_titulaires": "AUCUN",
+  "evidence": [
+    {
+      "id": "temoin-lean",
+      "type": "piece_autre",
+      "ref": "ProfReg, arbre 64c2d0ae52c6d25102c909535aebbb47a9b76128 (étape 3, PR-62)",
+      "auteur": "P. M.",
+      "methode": "transcription d'un témoin Lean"
+    }
+  ],
+  "lifecycle": {
+    "proposal": {
+      "statut": "PROPOSEE",
+      "auteur": "P. M.",
+      "date": "2026-12-08",
+      "origine": "humain"
+    },
+    "formal_control": null,
+    "human_validation": null,
+    "opposability": {
+      "statut": "non_ouverte"
+    }
+  }
+}

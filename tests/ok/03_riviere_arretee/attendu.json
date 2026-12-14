@@ -1,0 +1,33 @@
+{
+  "schema_valide": true,
+  "calculs": {
+    "ancrage": {
+      "A": true,
+      "B": true
+    },
+    "titulaires_distincts": true,
+    "lien_entre_titulaires": "AUCUN",
+    "ecriture_duale": true,
+    "etat_rapprochement": {
+      "A_vers_B": [],
+      "B_vers_A": []
+    },
+    "concordante": true,
+    "instance_designee": true,
+    "instance_commune": true,
+    "formation_arbitrage": true,
+    "milieu": {
+      "declaration_valide": true,
+      "maintien_structure": true,
+      "bien_forme": true,
+      "solde_maintien": 40
+    }
+  },
+  "effets": [],
+  "issue": "conforme",
+  "theoremes": [
+    "PR37.ecriture_duale_avec_un_milieu",
+    "PR37.la_dette_de_preservation_du_milieu_est_calculee",
+    "PR43.seule_l_instance_commune_tranche"
+  ]
+}
