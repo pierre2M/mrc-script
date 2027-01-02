@@ -1,0 +1,47 @@
+{
+  "schema_valide": true,
+  "calculs": {
+    "ancrage": {
+      "A": true,
+      "B": true
+    },
+    "titulaires_distincts": true,
+    "lien_entre_titulaires": "SUBORDINATION",
+    "ecriture_duale": true,
+    "etat_rapprochement": {
+      "A_vers_B": [],
+      "B_vers_A": []
+    },
+    "concordante": true,
+    "instance_designee": true,
+    "instance_commune": true,
+    "formation_arbitrage": true,
+    "milieu": {
+      "declaration_valide": true,
+      "maintien_structure": true,
+      "bien_forme": true,
+      "solde_maintien": 40
+    },
+    "validations": [
+      {
+        "ligne": "b1",
+        "issue": "admise"
+      }
+    ],
+    "meme_ecrivant": false
+  },
+  "effets": [
+    {
+      "regle": "C-12",
+      "code": "E5",
+      "marqueur": "[TITULAIRES LIÉS]"
+    }
+  ],
+  "issue": "conforme_marque",
+  "theoremes": [
+    "PR63.validation_temoin_discriminant",
+    "PR63.le_statut_de_l_organisation_ne_change_pas_l_issue",
+    "PR37.un_collectif_peut_tenir_son_propre_registre"
+  ],
+  "note": "E-3a (iii), F-5 : l'organisation refuse ; un collectif de salariés tient un registre associé à elle. L'écriture est validée par un concerné déclaré : admise (PR-63). Le lien de subordination est déclaré : [TITULAIRES LIÉS] (C-12)."
+}

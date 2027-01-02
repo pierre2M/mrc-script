@@ -1,0 +1,41 @@
+{
+  "schema_valide": true,
+  "calculs": {
+    "ancrage": {
+      "B": true,
+      "A": true
+    },
+    "titulaires_distincts": true,
+    "lien_entre_titulaires": "AUCUN",
+    "ecriture_duale": false,
+    "etat_rapprochement": {
+      "A_vers_B": [],
+      "B_vers_A": []
+    },
+    "concordante": true,
+    "instance_commune": null,
+    "quatre_couples": [
+      {
+        "remise_fusionnee": false,
+        "hors_domaine": [],
+        "couples_manquants": [],
+        "B": "b1",
+        "A": null,
+        "dette_eteinte_par_alea": true
+      }
+    ]
+  },
+  "effets": [
+    {
+      "regle": "C-03",
+      "code": "E5",
+      "marqueur": "[DETTE ÉTEINTE PAR UN ALÉA]"
+    }
+  ],
+  "issue": "conforme_marque",
+  "theoremes": [
+    "PR29.dette_eteinte_par_un_alea_temoin_discriminant",
+    "PR29.sans_alea_la_condition_192_tient"
+  ],
+  "note": "Décision n° 198 (CP-10) : `D− ↔ d`, aléa nommé, clause citée, créancier nommé. Le livre du créancier (a9) n'est pas écrit : admise, marquée, écriture duale fausse. La clause est déclarée, non lue."
+}

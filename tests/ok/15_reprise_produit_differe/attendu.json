@@ -1,0 +1,41 @@
+{
+  "schema_valide": true,
+  "calculs": {
+    "ancrage": {
+      "B": true,
+      "A": true
+    },
+    "titulaires_distincts": true,
+    "lien_entre_titulaires": "AUCUN",
+    "ecriture_duale": false,
+    "etat_rapprochement": {
+      "A_vers_B": [],
+      "B_vers_A": []
+    },
+    "concordante": true,
+    "instance_commune": null,
+    "quatre_couples": [
+      {
+        "remise_fusionnee": false,
+        "hors_domaine": [],
+        "couples_manquants": [],
+        "B": "b1",
+        "A": null,
+        "livre_du_client_absent": true
+      }
+    ]
+  },
+  "effets": [
+    {
+      "regle": "C-03",
+      "code": "E5",
+      "marqueur": "[PRODUIT DIFFÉRÉ REPRIS — LIVRE DU CLIENT ABSENT]"
+    }
+  ],
+  "issue": "conforme_marque",
+  "theoremes": [
+    "PR29.reprise_de_produit_differe_temoin_discriminant",
+    "PR29.livre_du_client_absent_ssi_reprise_seule"
+  ],
+  "note": "Décision n° 192 (JE-3) : `D− ↔ d` déclarée reprise d'un produit constaté d'avance, contrepartie nommée. La ligne miroir (a9) n'est pas écrite : admise, marquée, écriture duale fausse."
+}

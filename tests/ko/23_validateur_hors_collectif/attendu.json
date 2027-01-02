@@ -1,0 +1,55 @@
+{
+  "schema_valide": true,
+  "calculs": {
+    "ancrage": {
+      "A": true,
+      "B": true
+    },
+    "titulaires_distincts": true,
+    "lien_entre_titulaires": "SUBORDINATION",
+    "ecriture_duale": true,
+    "etat_rapprochement": {
+      "A_vers_B": [],
+      "B_vers_A": []
+    },
+    "concordante": true,
+    "instance_designee": true,
+    "instance_commune": true,
+    "formation_arbitrage": true,
+    "milieu": {
+      "declaration_valide": true,
+      "maintien_structure": true,
+      "bien_forme": true,
+      "solde_maintien": 40
+    },
+    "validations": [
+      {
+        "ligne": "b1",
+        "issue": "enAttente"
+      }
+    ],
+    "meme_ecrivant": false
+  },
+  "effets": [
+    {
+      "regle": "C-12",
+      "code": "E5",
+      "marqueur": "[TITULAIRES LIÉS]"
+    },
+    {
+      "regle": "C-16",
+      "code": "E3",
+      "marqueur": "[VALIDATEUR HORS DU COLLECTIF]"
+    },
+    {
+      "regle": "C-16",
+      "code": "E5",
+      "marqueur": "[POSITION DE L'ORGANISATION NON DÉCLARÉE]"
+    }
+  ],
+  "issue": "mal_forme",
+  "theoremes": [
+    "PR63.validation_temoin_discriminant"
+  ],
+  "note": "F-5 : un validateur qui n'est ni l'écrivant ni un concerné déclaré rend l'écriture mal formée, en phase de délibération (critère de l'Annexe §A.15.11, branche 4 : qui valide ; décision du porteur du 09/12/2026) ; la position de l'organisation n'est pas déclarée (signalement)."
+}

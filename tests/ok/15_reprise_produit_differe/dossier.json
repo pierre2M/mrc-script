@@ -1,0 +1,87 @@
+{
+  "schema_version": "pilote-C/0.3",
+  "dossier_id": "ok-15",
+  "reference": {
+    "mrc_release": "v5.7",
+    "ntarch_sha256": "87d086804bfaab6744ad59e2a78fbb357dac477c2fdc4114e4abfc3328619bd3",
+    "profreg_arbre": "9b7a2c35c830c8f587780131253539b96c3d87c6"
+  },
+  "date_controle": 2026,
+  "registres": {
+    "A": {
+      "titulaire": "PILOTE:acheteur",
+      "nature": "organisation",
+      "ecrivant": "PILOTE:acheteur",
+      "ancrage": {
+        "traduction_uri_ref": "R:acheteur:livre",
+        "regime": "PCG"
+      },
+      "lignes": [],
+      "regimes_choisis": [
+        {
+          "code": "PCG",
+          "famille": "financier"
+        }
+      ]
+    },
+    "B": {
+      "titulaire": "PILOTE:prestataire",
+      "nature": "organisation",
+      "ecrivant": "PILOTE:prestataire",
+      "ancrage": {
+        "traduction_uri_ref": "R:prestataire:livre",
+        "regime": "PCG"
+      },
+      "lignes": [
+        {
+          "id": "b1",
+          "contrepartie": "PILOTE:acheteur",
+          "typage": "d",
+          "montant": {
+            "valeur": 100,
+            "valorimetre": "EUR"
+          },
+          "typage_interne": "D-",
+          "miroir": "a9",
+          "libelle": "produit constaté d'avance repris : la prestation payée d'avance est rendue",
+          "traductions": [
+            {
+              "regime": "PCG",
+              "statut": "SANS_TRADUCTION_DECLAREE"
+            }
+          ],
+          "reprise_produit_differe": true
+        }
+      ],
+      "regimes_choisis": [
+        {
+          "code": "PCG",
+          "famille": "financier"
+        }
+      ]
+    }
+  },
+  "lien_entre_titulaires": "AUCUN",
+  "evidence": [
+    {
+      "id": "temoin-lean",
+      "type": "piece_autre",
+      "ref": "ProfReg, PR-29 §10 (décision n° 192)",
+      "auteur": "P. M.",
+      "methode": "transcription d'un témoin Lean"
+    }
+  ],
+  "lifecycle": {
+    "proposal": {
+      "statut": "PROPOSEE",
+      "auteur": "P. M.",
+      "date": "2026-12-22",
+      "origine": "humain"
+    },
+    "formal_control": null,
+    "human_validation": null,
+    "opposability": {
+      "statut": "non_ouverte"
+    }
+  }
+}

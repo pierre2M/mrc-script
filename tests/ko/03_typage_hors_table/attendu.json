@@ -1,0 +1,13 @@
+{
+  "schema_valide": false,
+  "calculs": null,
+  "effets": [
+    {
+      "regle": "C-03",
+      "code": "E1"
+    }
+  ],
+  "issue": "refuse",
+  "theoremes": [],
+  "note": "Non recevable : le schéma refuse un typage hors de la grammaire P-C-E-D-e-d (« X+ »). Décision n° 88 : un typage de la grammaire hors de C±/D± n'est plus refusé (voir ko/12)."
+}

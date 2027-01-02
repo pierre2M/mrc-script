@@ -1,0 +1,34 @@
+{
+  "schema_valide": true,
+  "calculs": {
+    "ancrage": {
+      "B": true,
+      "A": true
+    },
+    "titulaires_distincts": true,
+    "lien_entre_titulaires": "AUCUN",
+    "ecriture_duale": true,
+    "etat_rapprochement": {
+      "A_vers_B": [],
+      "B_vers_A": []
+    },
+    "concordante": true,
+    "instance_commune": null,
+    "quatre_couples": [
+      {
+        "remise_fusionnee": false,
+        "hors_domaine": [],
+        "couples_manquants": [],
+        "B": "b1",
+        "A": "a1"
+      }
+    ]
+  },
+  "effets": [],
+  "issue": "conforme",
+  "theoremes": [
+    "PR62.reglement_par_prestation_admis_depuis_n104",
+    "PR29.reglement_par_prestation_temoin_discriminant"
+  ],
+  "note": "Étape 3 : `e ↔ C−` et `d ↔ D−` versées par la décision n° 104 ; la condition de `d ↔ D−` est remplie (créancier nommé, livre du créancier `{e, C−}`)."
+}

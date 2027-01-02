@@ -1,0 +1,39 @@
+{
+  "schema_valide": true,
+  "calculs": {
+    "ancrage": {
+      "B": true,
+      "A": true
+    },
+    "titulaires_distincts": true,
+    "lien_entre_titulaires": "AUCUN",
+    "ecriture_duale": false,
+    "etat_rapprochement": {
+      "A_vers_B": [],
+      "B_vers_A": []
+    },
+    "concordante": true,
+    "instance_commune": null,
+    "quatre_couples": [
+      {
+        "remise_fusionnee": true,
+        "hors_domaine": [],
+        "couples_manquants": [],
+        "B": "b1",
+        "A": null
+      }
+    ]
+  },
+  "effets": [
+    {
+      "regle": "C-03",
+      "code": "E1",
+      "marqueur": "[REMISE DE DETTE FUSIONNÉE]"
+    }
+  ],
+  "issue": "refuse",
+  "theoremes": [
+    "PR29.la_reprise_ne_dispense_pas_de_nommer"
+  ],
+  "note": "Décision n° 192 (JE-3) : la déclaration de reprise ne dispense pas de nommer le créancier. La contrepartie n'est pas le titulaire de l'autre registre : remise de dette fusionnée, refusée."
+}

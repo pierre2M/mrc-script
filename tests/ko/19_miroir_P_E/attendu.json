@@ -1,0 +1,51 @@
+{
+  "schema_valide": true,
+  "calculs": {
+    "ancrage": {
+      "B": true,
+      "A": true
+    },
+    "titulaires_distincts": true,
+    "lien_entre_titulaires": "AUCUN",
+    "ecriture_duale": true,
+    "etat_rapprochement": {
+      "A_vers_B": [],
+      "B_vers_A": []
+    },
+    "concordante": true,
+    "instance_commune": null,
+    "quatre_couples": [
+      {
+        "remise_fusionnee": false,
+        "hors_domaine": [],
+        "couples_manquants": [
+          [
+            "P+",
+            "E+",
+            "deuxLivres"
+          ],
+          [
+            "P-",
+            "E-",
+            "deuxLivres"
+          ]
+        ],
+        "B": "b1",
+        "A": "a1"
+      }
+    ]
+  },
+  "effets": [
+    {
+      "regle": "C-13",
+      "code": "E2",
+      "marqueur": "[COUPLE ABSENT DE LA TABLE]"
+    }
+  ],
+  "issue": "en_attente",
+  "theoremes": [
+    "PR62.un_miroir_P_E_est_refuse",
+    "PR29.absent_n_implique_pas_violation_0812"
+  ],
+  "note": "Étape 3 : les couples internes sont admis, les deux miroirs P ↔ E ne figurent pas dans la table au 08/12 ; lacune de table, mise en attente et remontée au porteur (C-13, E2)."
+}

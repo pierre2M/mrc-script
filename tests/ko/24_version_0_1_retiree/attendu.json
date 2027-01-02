@@ -1,0 +1,8 @@
+{
+  "schema_valide": false,
+  "version_retiree": true,
+  "calculs": null,
+  "effets": [],
+  "issue": "en_attente",
+  "note": "Décision E-7.3 (ii), 9/12/2026 : une seule version du schéma est contrôlée (v0.3 depuis la décision du porteur du 9/12/2026, fichier d'état n° 131) ; un dossier pilote-C/0.1 rend CONTROLE_NON_APPLICABLE, sans décodage. Ses anciens noms de champs ne sont plus lus (E-7.4 α)."
+}

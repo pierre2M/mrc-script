@@ -1,0 +1,39 @@
+{
+  "schema_valide": true,
+  "calculs": {
+    "ancrage": {
+      "B": true,
+      "A": true
+    },
+    "titulaires_distincts": true,
+    "lien_entre_titulaires": "AUCUN",
+    "ecriture_duale": false,
+    "etat_rapprochement": {
+      "A_vers_B": [],
+      "B_vers_A": []
+    },
+    "concordante": true,
+    "instance_commune": null,
+    "quatre_couples": [
+      {
+        "remise_fusionnee": true,
+        "hors_domaine": [],
+        "couples_manquants": [],
+        "B": "b1",
+        "A": null
+      }
+    ]
+  },
+  "effets": [
+    {
+      "regle": "C-03",
+      "code": "E1",
+      "marqueur": "[REMISE DE DETTE FUSIONNÉE]"
+    }
+  ],
+  "issue": "refuse",
+  "theoremes": [
+    "PR29.dette_eteinte_par_un_alea_temoin_discriminant"
+  ],
+  "note": "Décision n° 198 (CP-10) : un aléa nommé sans la clause qui le prévoit ne distingue pas l'extinction d'une remise. Remise de dette fusionnée, refusée."
+}
